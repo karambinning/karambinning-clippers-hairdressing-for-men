@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clippers — Hairdressing for Men · Stuart Street, Luton</title>
+<meta name="description" content="Clippers. A men's hairdresser on Stuart Street, Luton. Cuts, fades, beards. Walk in, sit down, get sorted.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EFEAE2;
+  --paper-deep:#E5DFD3;
+  --ink:#0F0F0F;
+  --ink-soft:#1A1A1A;
+  --rule:#0F0F0F;
+  --hazard:#FF4D14;
+  --hazard-deep:#C8390A;
+  --mute:#6E6A60;
+  --display:"Bebas Neue", "Oswald", "Arial Narrow", sans-serif;
+  --body:"Manrope", ui-sans-serif, system-ui, sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:clamp(.95rem,.6rem + .55vw,1.05rem);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+/* riso paper grain */
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .42 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.55'/></svg>");
+  opacity:.22;
+  mix-blend-mode:multiply;
+  z-index:1;
+}
+main, header, footer, nav{position:relative;z-index:2}
+h1,h2,h3,h4{
+  font-family:var(--display);
+  font-weight:400;
+  letter-spacing:0;
+  text-wrap:balance;
+  margin:0;
+  line-height:.88;
+}
+p{text-wrap:pretty;hyphens:auto;margin:0 0 1em}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+
+/* ---------- NAV ---------- */
+.nav{
+  position:sticky;top:0;z-index:30;
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  gap:1.25rem;
+  padding:.85rem clamp(1rem,3.5vw,2.5rem);
+  background:var(--paper);
+  border-bottom:1.5px solid var(--ink);
+}
+.nav__mark{
+  display:flex;align-items:baseline;gap:.55rem;
+  font-family:var(--display);font-size:1.55rem;letter-spacing:.02em;
+}
+.nav__mark::before{
+  content:"";
+  display:inline-block;
+  width:.7rem;height:.7rem;
+  background:var(--hazard);
+  transform:translateY(-.05rem);
+}
+.nav__num{
+  display:none;
+  font-family:var(--display);font-size:.95rem;letter-spacing:.18em;color:var(--mute);
+}
+@media(min-width:880px){.nav__num{display:block;justify-self:center}}
+.nav__cta{
+  display:inline-flex;align-items:center;gap:.55rem;
+  padding:.55rem .95rem;
+  font-family:var(--display);font-size:1rem;letter-spacing:.18em;
+  background:var(--ink);color:var(--paper);
+  border:1.5px solid var(--ink);
+}
+.nav__cta:hover{background:var(--hazard);color:var(--ink);border-color:var(--ink)}
+.nav__cta__dot{
+  width:.45rem;height:.45rem;background:var(--hazard);
+  display:inline-block;
+}
+.nav__cta:hover .nav__cta__dot{background:var(--ink)}
+
+/* ---------- HERO ---------- */
+.hero{
+  padding:clamp(1.5rem,3vw,2.5rem) clamp(1rem,3.5vw,2.5rem) 0;
+  border-bottom:1.5px solid var(--ink);
+  position:relative;
+}
+.hero__meta{
+  display:flex;justify-content:space-between;flex-wrap:wrap;
+  gap:1rem;
+  font-family:var(--display);
+  font-size:.95rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--ink);
+  padding-bottom:.85rem;
+  border-bottom:1px dashed var(--ink);
+  margin-bottom:1.5rem;
+}
+.hero__meta span:last-child{color:var(--hazard-deep)}
+.hero__mast{
+  display:block;
+  font-family:var(--display);
+  font-size:clamp(5.2rem,22vw,22rem);
+  line-height:.82;
+  letter-spacing:-.012em;
+  margin:0;
+  padding:0;
+  color:var(--ink);
+  position:relative;
+}
+.hero__mast em{
+  font-style:normal;
+  color:var(--hazard);
+}
+.hero__sub{
+  display:grid;grid-template-columns:1fr auto;
+  gap:1rem;
+  align-items:end;
+  padding:1rem 0 1.2rem;
+}
+.hero__tag{
+  font-family:var(--body);
+  font-weight:600;
+  font-size:clamp(1rem,1.2vw + .6rem,1.35rem);
+  max-width:32ch;
+  line-height:1.3;
+  color:var(--ink);
+}
+.hero__tag b{
+  display:inline-block;
+  background:var(--ink);color:var(--paper);
+  padding:.05rem .4rem;
+  font-weight:600;
+  letter-spacing:.01em;
+}
+.hero__hours{
+  text-align:right;
+  font-family:var(--display);
+  font-size:.95rem;letter-spacing:.18em;
+  color:var(--mute);
+  text-transform:uppercase;
+}
+.hero__hours strong{display:block;color:var(--ink);font-size:1.4rem;letter-spacing:.06em}
+@media(max-width:560px){
+  .hero__sub{grid-template-columns:1fr}
+  .hero__hours{text-align:left}
+}
+
+/* ---------- MARQUEE ---------- */
+.marquee{
+  overflow:hidden;
+  border-top:1.5px solid var(--ink);
+  border-bottom:1.5px solid var(--ink);
+  background:var(--hazard);
+  color:var(--ink);
+  padding:.65rem 0;
+  --speed:34s;
+}
+.marquee__track{
+  display:inline-flex;gap:2.5rem;white-space:nowrap;
+  animation:scroll var(--speed) linear infinite;
+  font-family:var(--display);font-size:1.5rem;letter-spacing:.14em;
+}
+.marquee__track span::after{
+  content:"●";
+  margin-left:2.5rem;
+  font-size:.7em;
+  vertical-align:middle;
+  color:var(--ink);
+  opacity:.6;
+}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){
+  .marquee__track{animation:none}
+}
+
+/* ---------- SECTIONS ---------- */
+section{padding:clamp(3rem,7vw,6rem) clamp(1rem,3.5vw,2.5rem)}
+.section__label{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-family:var(--display);font-size:.95rem;letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--ink);
+  margin-bottom:1.5rem;
+}
+.section__label::before{
+  content:"";
+  display:inline-block;
+  width:1.2rem;height:1.5px;
+  background:var(--hazard);
+}
+.section__head{
+  font-family:var(--display);
+  font-size:clamp(2.4rem,7vw,5rem);
+  line-height:.92;
+  letter-spacing:-.005em;
+  max-width:18ch;
+  margin:0 0 1.5rem;
+}
+.section__intro{
+  max-width:52ch;
+  font-size:clamp(1rem,.7rem + .5vw,1.15rem);
+  color:var(--ink-soft);
+}
+
+/* ---------- THE WORK / SERVICES BOARD ---------- */
+.work{
+  background:var(--paper);
+  border-bottom:1.5px solid var(--ink);
+}
+.work__grid{
+  margin-top:2.5rem;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:0;
+  border-top:1.5px solid var(--ink);
+}
+.work__row{
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:baseline;
+  gap:1rem;
+  padding:1.4rem .25rem;
+  border-bottom:1px dashed var(--ink);
+  transition:background .25s ease;
+}
+.work__row:hover{background:rgba(255,77,20,.08)}
+.work__no{
+  font-family:var(--display);
+  font-size:1.4rem;
+  letter-spacing:.04em;
+  color:var(--hazard-deep);
+  min-width:2.4rem;
+}
+.work__name{
+  font-family:var(--display);
+  font-size:clamp(1.6rem,2.5vw + .8rem,2.6rem);
+  letter-spacing:.005em;
+  line-height:1;
+}
+.work__name small{
+  display:block;
+  font-family:var(--body);
+  font-size:.85rem;
+  font-weight:500;
+  letter-spacing:.02em;
+  color:var(--mute);
+  margin-top:.4rem;
+  line-height:1.4;
+  max-width:48ch;
+}
+.work__time{
+  font-family:var(--display);
+  font-size:1.2rem;
+  letter-spacing:.12em;
+  color:var(--mute);
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+@media(max-width:600px){
+  .work__row{grid-template-columns:auto 1fr;gap:.6rem 1rem}
+  .work__time{grid-column:2;justify-self:start;font-size:1rem}
+}
+
+.work__footnote{
+  margin-top:1.8rem;
+  font-family:var(--body);
+  font-size:.9rem;
+  color:var(--mute);
+  max-width:48ch;
+}
+
+/* ---------- HOW IT WORKS ---------- */
+.how{
+  background:var(--ink);
+  color:var(--paper);
+  border-bottom:1.5px solid var(--ink);
+}
+.how .section__label{color:var(--paper)}
+.how .section__label::before{background:var(--hazard)}
+.how .section__head{color:var(--paper)}
+.how__grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:0;
+  margin-top:3rem;
+  border-top:1px solid rgba(239,234,226,.25);
+}
+.how__step{
+  padding:2rem 1.2rem 2.2rem 0;
+  border-right:1px solid rgba(239,234,226,.25);
+  border-bottom:1px solid rgba(239,234,226,.25);
+}
+.how__step:last-child{border-right:none}
+.how__no{
+  font-family:var(--display);
+  font-size:3rem;
+  color:var(--hazard);
+  letter-spacing:.02em;
+  line-height:1;
+  margin-bottom:1rem;
+}
+.how__title{
+  font-family:var(--display);
+  font-size:1.7rem;
+  letter-spacing:.03em;
+  line-height:1;
+  color:var(--paper);
+  margin-bottom:.7rem;
+}
+.how__body{
+  font-size:.95rem;
+  line-height:1.55;
+  color:rgba(239,234,226,.78);
+  max-width:32ch;
+}
+@media(max-width:680px){
+  .how__step{border-right:none}
+}
+
+/* ---------- WHO IT'S FOR / pull quote ---------- */
+.who{
+  background:var(--paper-deep);
+  border-bottom:1.5px solid var(--ink);
+  text-align:left;
+}
+.who__quote{
+  font-family:var(--display);
+  font-size:clamp(2.2rem,5vw + 1rem,5rem);
+  line-height:.95;
+  letter-spacing:.005em;
+  max-width:18ch;
+  color:var(--ink);
+  position:relative;
+  margin:0;
+}
+.who__quote::before{
+  content:"";
+  display:block;
+  width:3rem;height:3px;
+  background:var(--hazard);
+  margin-bottom:1.5rem;
+}
+.who__quote em{
+  font-style:normal;
+  background:var(--ink);
+  color:var(--paper);
+  padding:0 .2em;
+  display:inline-block;
+}
+.who__cols{
+  margin-top:3rem;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:2rem;
+}
+.who__col h4{
+  font-family:var(--display);
+  font-size:1.2rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--hazard-deep);
+  margin-bottom:.7rem;
+}
+.who__col p{
+  font-size:.95rem;
+  color:var(--ink-soft);
+  line-height:1.5;
+}
+
+/* ---------- FIND US ---------- */
+.find{
+  background:var(--paper);
+  border-bottom:1.5px solid var(--ink);
+}
+.find__grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:3rem;
+  margin-top:2rem;
+}
+@media(min-width:900px){
+  .find__grid{grid-template-columns:1.3fr 1fr;gap:4rem;align-items:start}
+}
+.find__address{
+  font-family:var(--display);
+  font-size:clamp(2.2rem,4.5vw + 1rem,4.5rem);
+  line-height:.95;
+  letter-spacing:.005em;
+  color:var(--ink);
+}
+.find__address span{display:block}
+.find__address .find__hazard{color:var(--hazard)}
+.find__city{
+  margin-top:1rem;
+  font-family:var(--body);
+  font-size:1rem;
+  font-weight:600;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--mute);
+}
+.find__contact{
+  display:grid;
+  gap:1.2rem;
+}
+.find__row{
+  border-top:1.5px solid var(--ink);
+  padding:1rem 0 0;
+}
+.find__row:last-child{border-bottom:1.5px solid var(--ink);padding-bottom:1rem}
+.find__row__label{
+  display:block;
+  font-family:var(--display);
+  font-size:.9rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--mute);
+  margin-bottom:.3rem;
+}
+.find__row__value{
+  font-family:var(--display);
+  font-size:1.6rem;
+  line-height:1.1;
+  letter-spacing:.04em;
+  color:var(--ink);
+}
+.find__row__value small{
+  font-family:var(--body);
+  font-weight:500;
+  font-size:.9rem;
+  letter-spacing:0;
+  color:var(--mute);
+  display:block;
+  margin-top:.4rem;
+}
+
+/* ---------- FOOTER ---------- */
+footer.foot{
+  background:var(--ink);
+  color:var(--paper);
+  padding:clamp(2.5rem,5vw,4rem) clamp(1rem,3.5vw,2.5rem) 2rem;
+}
+.foot__top{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:2rem;
+  align-items:end;
+}
+@media(min-width:780px){
+  .foot__top{grid-template-columns:1.4fr 1fr;}
+}
+.foot__mark{
+  font-family:var(--display);
+  font-size:clamp(3rem,9vw,7rem);
+  line-height:.85;
+  color:var(--paper);
+  letter-spacing:-.005em;
+}
+.foot__mark em{font-style:normal;color:var(--hazard)}
+.foot__credits{
+  font-family:var(--display);
+  font-size:.9rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:rgba(239,234,226,.6);
+}
+.foot__credits b{display:block;color:var(--paper);font-size:1.1rem;letter-spacing:.06em;margin-bottom:.5rem}
+.foot__rule{
+  height:1px;background:rgba(239,234,226,.25);
+  margin:2.5rem 0 1.5rem;
+}
+.foot__bottom{
+  display:flex;flex-wrap:wrap;
+  gap:1rem 2rem;
+  justify-content:space-between;
+  font-family:var(--display);
+  font-size:.85rem;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(239,234,226,.55);
+}
+
+/* ---------- scroll-driven reveal ---------- */
+@supports (animation-timeline: view()){
+  .reveal{
+    animation:rise both;
+    animation-timeline:view();
+    animation-range:entry 0% cover 25%;
+  }
+  @keyframes rise{
+    from{opacity:0;transform:translateY(1.4rem)}
+    to{opacity:1;transform:translateY(0)}
+  }
+}
+
+/* ---------- focus + a11y ---------- */
+a:focus-visible, button:focus-visible{
+  outline:2px solid var(--hazard);
+  outline-offset:3px;
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Primary">
+  <a class="nav__mark" href="#top">CLIPPERS</a>
+  <span class="nav__num">№ 01 · STUART ST · LUTON</span>
+  <a class="nav__cta" href="#find">
+    <span class="nav__cta__dot" aria-hidden="true"></span>
+    Walk In
+  </a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero__meta">
+    <span>EST. LUTON</span>
+    <span>HAIRDRESSING FOR MEN</span>
+    <span>STUART STREET</span>
+  </div>
+  <h1 class="hero__mast">CLIPP<em>ER</em>S</h1>
+  <div class="hero__sub">
+    <p class="hero__tag">A men's hairdresser on Stuart Street. <b>Walk in</b>, sit down, get sorted. No appointment app, no Instagram thirst trap — just a chair, a mirror, and a decent cut.</p>
+    <div class="hero__hours">
+      <strong>OPEN</strong>
+      Hours posted in the window
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>CUTS</span><span>FADES</span><span>BEARDS</span><span>HOT TOWEL</span><span>BUZZ &amp; GO</span><span>SHARP LINES</span><span>WALK-INS WELCOME</span><span>CASH OR CARD</span>
+    <span>CUTS</span><span>FADES</span><span>BEARDS</span><span>HOT TOWEL</span><span>BUZZ &amp; GO</span><span>SHARP LINES</span><span>WALK-INS WELCOME</span><span>CASH OR CARD</span>
+  </div>
+</div>
+
+<section class="work" id="work">
+  <span class="section__label">The Work</span>
+  <h2 class="section__head reveal">Cuts, beards, the<br>finish on the back<br>of your neck.</h2>
+  <p class="section__intro reveal">A typical board. The exact list and prices are posted in-shop and on the mirror — what's below is the everyday menu. If you want a number 2 fade with a line, that's what you'll get; no upsell, no consultation surcharge.</p>
+
+  <div class="work__grid">
+    <div class="work__row reveal">
+      <span class="work__no">01</span>
+      <span class="work__name">
+        Gentlemen's Cut
+        <small>Wash optional. Scissor or clipper, finished off with a hot towel if you like.</small>
+      </span>
+      <span class="work__time">~30 min</span>
+    </div>
+    <div class="work__row reveal">
+      <span class="work__no">02</span>
+      <span class="work__name">
+        Skin / Skin-Fade
+        <small>Zero on the sides, blended up. The one most lads come in for.</small>
+      </span>
+      <span class="work__time">~35 min</span>
+    </div>
+    <div class="work__row reveal">
+      <span class="work__no">03</span>
+      <span class="work__name">
+        Buzz &amp; Go
+        <small>One length, head down, out the door. No frills, no fuss.</small>
+      </span>
+      <span class="work__time">~15 min</span>
+    </div>
+    <div class="work__row reveal">
+      <span class="work__no">04</span>
+      <span class="work__name">
+        Beard Trim &amp; Tidy
+        <small>Lined up, shaped, oiled. Add it onto a cut or on its own.</small>
+      </span>
+      <span class="work__time">~15 min</span>
+    </div>
+    <div class="work__row reveal">
+      <span class="work__no">05</span>
+      <span class="work__name">
+        Hot Towel Finish
+        <small>Soft cloth, a bit of warmth, gone before you know it. Free with any cut.</small>
+      </span>
+      <span class="work__time">add-on</span>
+    </div>
+    <div class="work__row reveal">
+      <span class="work__no">06</span>
+      <span class="work__name">
+        Father &amp; Son
+        <small>Bring the boy. Sat next to you in the second chair.</small>
+      </span>
+      <span class="work__time">~45 min</span>
+    </div>
+  </div>
+
+  <p class="work__footnote">Prices on the wall. Card or cash. Tips not expected.</p>
+</section>
+
+<section class="how">
+  <span class="section__label">How It Goes</span>
+  <h2 class="section__head reveal">Four steps,<br>no faff.</h2>
+
+  <div class="how__grid">
+    <div class="how__step reveal">
+      <div class="how__no">01</div>
+      <h3 class="how__title">Walk In</h3>
+      <p class="how__body">Push the door, give a nod, find a seat. If there's a wait we'll tell you the truth about it.</p>
+    </div>
+    <div class="how__step reveal">
+      <div class="how__no">02</div>
+      <h3 class="how__title">Tell The Chair</h3>
+      <p class="how__body">"Same as last time" works. Specifics work too. Bring a photo if you've got one.</p>
+    </div>
+    <div class="how__step reveal">
+      <div class="how__no">03</div>
+      <h3 class="how__title">Get The Cut</h3>
+      <p class="how__body">Scissors, clippers, blade, hot towel if you want it. Quick mirror check at the back.</p>
+    </div>
+    <div class="how__step reveal">
+      <div class="how__no">04</div>
+      <h3 class="how__title">Pay &amp; Go</h3>
+      <p class="how__body">Card or cash. Brush off. See you in three weeks.</p>
+    </div>
+  </div>
+</section>
+
+<section class="who" id="who">
+  <span class="section__label">Who It's For</span>
+  <h2 class="who__quote reveal">For lads who'd rather <em>sit down</em> than fill in a form.</h2>
+
+  <div class="who__cols">
+    <div class="who__col reveal">
+      <h4>The Regulars</h4>
+      <p>Same chair every three weeks. We learn the cut, you learn the wait, everyone's happier. Most of our work is repeat — that's the point.</p>
+    </div>
+    <div class="who__col reveal">
+      <h4>The Lads &amp; Sons</h4>
+      <p>School holidays especially. Bring them in, sit them next to you. We can do short, easy, no-nonsense kids' cuts without the lollipop charade.</p>
+    </div>
+    <div class="who__col reveal">
+      <h4>Suit &amp; A Beard</h4>
+      <p>Wedding next Saturday? Job interview Monday? Walk in by Friday lunchtime and we'll sort the cut, line, and beard tidy in one sitting.</p>
+    </div>
+    <div class="who__col reveal">
+      <h4>Just Moved In</h4>
+      <p>New to Luton? We've been on Stuart Street long enough that the chair knows the shape of your head before you sit down.</p>
+    </div>
+  </div>
+</section>
+
+<section class="find" id="find">
+  <span class="section__label">Find Us</span>
+  <h2 class="section__head reveal">Stuart Street.<br>Both ends of town<br>are five minutes off.</h2>
+
+  <div class="find__grid">
+    <div class="reveal">
+      <p class="find__address">
+        <span>CLIPPERS</span>
+        <span class="find__hazard">STUART STREET</span>
+        <span>LUTON</span>
+      </p>
+      <p class="find__city">Bedfordshire · UK</p>
+    </div>
+
+    <div class="find__contact reveal">
+      <div class="find__row">
+        <span class="find__row__label">Walk-in</span>
+        <span class="find__row__value">
+          Door's open
+          <small>Hours posted in the window. We're open through most of the working week.</small>
+        </span>
+      </div>
+      <div class="find__row">
+        <span class="find__row__label">Address</span>
+        <span class="find__row__value">
+          Stuart Street, Luton
+          <small>Phone, postcode and confirmed hours coming soon — flagged unverified on this draft.</small>
+        </span>
+      </div>
+      <div class="find__row">
+        <span class="find__row__label">Payment</span>
+        <span class="find__row__value">
+          Card or cash
+          <small>Contactless taken. Tips not expected. No booking fee, ever.</small>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot" id="contact">
+  <div class="foot__top">
+    <div class="foot__mark">
+      CLIPP<em>ER</em>S
+    </div>
+    <div class="foot__credits">
+      <b>HAIRDRESSING FOR MEN</b>
+      A barbershop on Stuart Street, Luton.<br>
+      Walk in. Sit down. Get sorted.
+    </div>
+  </div>
+
+  <div class="foot__rule"></div>
+
+  <div class="foot__bottom">
+    <span>© Clippers · Luton</span>
+    <span>Stuart Street · Bedfordshire</span>
+    <span>Site draft · 2026</span>
+  </div>
+</footer>
+
+</body>
+</html>
